@@ -1,0 +1,17 @@
+{
+  "name": "medical_voice_agent",
+  "version": "1.0.0",
+  "description": "This app is build for the AI agent model to build for the medicaly help to assist the ai model given the basic to patient before cosult the doctor even to chode in multiple language and build for a real time ",
+  "license": "ISC",
+  "author": "Infant Raj S",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "nodemon": "^3.1.11",
+    "postgres": "^3.4.7",
+    "ts-node": "^10.9.2"
+  }
+}

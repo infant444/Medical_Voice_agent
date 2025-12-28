@@ -2,6 +2,8 @@
 
 
 import { motion } from "motion/react";
+import { FeatureBentoGrid } from "./FeatureBentoGrid";
+
 
 export default function HeroSection() {
   return (
@@ -97,6 +99,7 @@ export default function HeroSection() {
             />
           </div>
         </motion.div>
+        <FeatureBentoGrid></FeatureBentoGrid>
       </div>
     </div>
   );
@@ -109,13 +112,10 @@ const Navbar = () => {
         <div className="size-7 rounded-full bg-gradient-to-br from-violet-500 to-pink-500" />
         <h1 className="text-inter font-bold md:text-2xl cursor-pointer leading-relaxed">Nexira</h1>
       </div>
-      <button className="w-24 transform rounded-lg bg-black px-6 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-800 md:w-32 dark:bg-white dark:text-black dark:hover:bg-gray-200">
+      <button className="w-24 transform rounded-lg bg-black px-6 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-800 md:w-32 dark:bg-white dark:text-black dark:hover:bg-gray-200 cursor-pointer" onClick={()=>{window.location.href="/auth"}}>
         Login
       </button>
     </nav>
   );
 };
 
-const FeatureBentoGrid=()=>{
-  return <></>
-}

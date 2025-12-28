@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  directUrl         = env("DIRECT_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+////////////////////////////////////////////////////
+// ENUMS
+////////////////////////////////////////////////////
+enum user_type {
+  user
+  admin
+}
+
+enum user_subscription {
+  free
+  pro
+}
+
+enum subscription_status {
+  active
+  expired
+  cancelled
+  pending
+}
+
+////////////////////////////////////////////////////
+// MODELS
+////////////////////////////////////////////////////
+
+model User {
+  id       String            @id @default(uuid()) @db.Uuid
+  name     String            @db.VarChar(100)
+  email    String            @unique @db.VarChar(255)
+  password String
+  profile  String            @default("")
+  role     user_type         @default(user)
+  isActive Boolean           @default(true) @map("is_active")
+  package  user_subscription @default(free)
+
+  subscriptions Subscription[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Subscription {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+
+  planName user_subscription   @map("plan_name")
+  status   subscription_status @default(pending)
+
+  startDate DateTime  @map("start_date")
+  endDate   DateTime? @map("end_date")
+
+  autoRenew        Boolean @default(false) @map("auto_renew")
+  paymentReference String? @map("payment_reference")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}

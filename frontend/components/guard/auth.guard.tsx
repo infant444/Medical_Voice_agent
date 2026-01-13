@@ -13,7 +13,7 @@ export default function RequireAuth({
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    const user = localStorage.getItem("user");
+    const user = localStorage.getItem("user_nexira");
 
     if (!user) {
       router.replace("/auth"); // redirect if not logged in

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { getCurrentUser } from '@/lib/auth';
@@ -79,11 +80,11 @@ function AppHeader() {
                  {/* Avatar */}
                 <div className="flex gap-3">
                   <button onClick={() => setOpen(!open)}>
-                   <img
+                  {user && <img
                      src={generateInitialsImage(user.name)}
                      alt="User avatar"
                      className="h-8 w-8 rounded-full cursor-pointer"
-                   />
+                   />}
 
                  </button>
                  <Menu className='flex md:hidden pointer-cursor mt-1' onClick={()=>setNavOpen(!navOpen)}/>

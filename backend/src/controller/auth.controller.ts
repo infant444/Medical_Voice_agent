@@ -75,7 +75,7 @@ export class authController {
   static async logout(req: any, res: Response, next: NextFunction) {
     try {
       const userId = req.user.id;
-
+      console.log("Hi")
       await prisma.user.update({
         where: { id: userId },
         data: { isActive: false }

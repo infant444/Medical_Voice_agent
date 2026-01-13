@@ -6,6 +6,7 @@ import http from "http";
 import WebSocket, { WebSocketServer } from "ws";
 import cookieParser from "cookie-parser";
 import authRouter from './router/auth.route';
+import AgentRouter from './router/agent.route';
 import { errorHandler } from './middleware/error.middleware';
 
 const app=express();
@@ -43,7 +44,7 @@ app.get("/",(req,res)=>{
 })
 
 app.use("/api/auth",authRouter);
-
+app.use("/api/agent", AgentRouter);
 app.use(errorHandler);
 
 

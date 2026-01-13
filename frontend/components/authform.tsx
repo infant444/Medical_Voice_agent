@@ -70,7 +70,7 @@ export default function AuthForm({
         window.location.href = "/dashboard";
       } else {
         const data =await AuthService.signup(form);
-        localStorage.setItem("user", JSON.stringify(data));
+        localStorage.setItem("user_nexira", JSON.stringify(data));
         window.location.href = "/dashboard";
          // flip back to login
       }

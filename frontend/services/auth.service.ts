@@ -28,8 +28,9 @@ export const AuthService = {
   logout: async () => {
     const res = await api.post(LOGOUT);
     if (res.status = 200) {
-      localStorage.removeItem("user");
+      localStorage.removeItem("user_nexira");
       window.location.href = "/auth";
+
     }
 
   },
@@ -41,7 +42,7 @@ export const AuthService = {
   getCurrentUser() {
     if (typeof window === "undefined") return null;
 
-    const user = localStorage.getItem("user");
+    const user = localStorage.getItem("user_nexira");
     return user ? JSON.parse(user) : null;
   },
 

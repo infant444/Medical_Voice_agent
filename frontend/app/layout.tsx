@@ -23,6 +23,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Nexira",
+  icons: {
+    icon: "./logo.png",
+  },
   description: "This app is build for the AI agent model to build for the medically help to assist the ai model given the basic to patient before cosult the doctor even to choose in multiple language and build for a real time",
 };
 

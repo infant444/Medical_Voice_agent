@@ -72,6 +72,20 @@ export class authController {
       next(error);
     }
   }
+  static async logout(req: any, res: Response, next: NextFunction) {
+    try {
+      const userId = req.user.id;
+
+      await prisma.user.update({
+        where: { id: userId },
+        data: { isActive: false }
+      });
+
+      res.json({ message: "Logout successful" });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 // 🔐 TOKEN GENERATOR
 const generateUserToken = (user: any) => {

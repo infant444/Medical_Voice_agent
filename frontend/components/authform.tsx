@@ -66,14 +66,22 @@ export default function AuthForm({
           password: form.password,
         });
 
-        localStorage.setItem("user", JSON.stringify(data));
-        // window.location.href = "/dashboard";
+        localStorage.setItem("user_nexira", JSON.stringify(data));
+        window.location.href = "/dashboard";
       } else {
-        await AuthService.signup(form);
-        toggle(); // flip back to login
+        const data =await AuthService.signup(form);
+        localStorage.setItem("user", JSON.stringify(data));
+        window.location.href = "/dashboard";
+         // flip back to login
       }
     } catch (err: any) {
-      setErrors({ global: err.response?.data?.message || "Auth failed" });
+      console.log(err);
+    const message =
+    err?.response?.message ||
+    err?.response?.data?.message ||
+    "Authentication failed. Please try again.";
+
+  setErrors({ global: message });
     } finally {
       setLoading(false);
     }
